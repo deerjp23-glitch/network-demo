@@ -27,12 +27,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # 依赖包按拓扑序先产出 dist（R14：build 命中 production 条件，走 dist 而不是 src）
       - run: pnpm --filter '@network-demo/shell^...' run build
-      # 项目站点部署在 /network-demo/ 子路径下，资源与路由都要带这个前缀
+      # 项目站点部署在 /network-demo/ 子路径下，资源路径要带这个前缀；
+      # 路由走哈希（HashRouter），不依赖服务器回退
       - run: pnpm --filter @network-demo/shell run build --base=/network-demo/
-      # GitHub Pages 没有 SPA 回退：把入口页复制成 404.html，
-      # 直接打开 / 刷新 /monitor/xxx 这类深层链接时由前端路由接管
-      - name: Add SPA fallback page
-        run: cp apps/shell/dist/index.html apps/shell/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/shell/dist
