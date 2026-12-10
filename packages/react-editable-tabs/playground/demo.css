@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: #fbfbfd;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+}
+
+.demo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.demo h1 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+
+.demo h2 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: #6e6e73;
+}
+
+.demo-actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.demo-actions button {
+  padding: 6px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.demo-grid pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f5f5f7;
+  font-size: 12px;
+  overflow: auto;
+  max-height: 320px;
+}
+
+.demo-grid ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12px;
+}
+
+/* 深色覆盖必须放在基础规则之后，否则同优先级下会被基础规则盖掉 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #000000;
+    color: #f5f5f7;
+  }
+
+  .demo h2 {
+    color: #98989d;
+  }
+
+  .demo-actions button {
+    border-color: #3a3a3c;
+    background: #2c2c2e;
+    color: #f5f5f7;
+  }
+
+  .demo-grid pre {
+    background: #1c1c1e;
+  }
+}

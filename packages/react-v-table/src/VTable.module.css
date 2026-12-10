@@ -1,0 +1,66 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  color: var(--vt-color-text, #1f1f1f);
+}
+
+.dark {
+  --vt-color-text: #e6e6e6;
+  --vt-color-text-muted: #a6a6a6;
+  --vt-color-border: #434343;
+  --vt-color-bg: #1f1f1f;
+  --vt-color-accent: #4096ff;
+  --vt-color-caret: #8c8c8c;
+  --vt-color-mask: rgb(20 20 20 / 72%);
+  color-scheme: dark;
+}
+
+.toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.extra {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/*
+ * 关闭表格滚动容器的弹性回弹（橡皮筋）和滚动链。
+ * AG Grid 37 把表头放在滚动容器内部（sticky），容器回弹时表头会被一起带着弹一下。
+ * 滚动到顶/底后不再把滚动传递给页面，页面本身也不会被带动。
+ */
+.body :global(.ag-grid-viewport),
+.body :global(.ag-body-vertical-scroll-viewport),
+.body :global(.ag-body-horizontal-scroll-viewport) {
+  overscroll-behavior: none;
+}
+
+.loadingMask {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  background: var(--vt-color-mask, rgb(255 255 255 / 72%));
+}
+
+.footer {
+  flex-shrink: 0;
+  height: 40px;
+}

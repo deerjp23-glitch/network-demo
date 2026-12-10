@@ -1,0 +1,61 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ret-color-text-muted, #6e6e73);
+  cursor: pointer;
+}
+
+.trigger:hover {
+  background: var(--ret-color-tab-hover-bg, rgba(0, 0, 0, 0.04));
+  color: var(--ret-color-text, #1d1d1f);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--ret-color-accent, #0071e3);
+  outline-offset: 1px;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 180px;
+  max-height: 400px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--ret-color-border, #d2d2d7);
+  border-radius: 4px;
+  background: var(--ret-color-bg, #ffffff);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.item:hover {
+  background: var(--ret-color-tab-hover-bg, rgba(0, 0, 0, 0.04));
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--ret-color-border, #d2d2d7);
+}

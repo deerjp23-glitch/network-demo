@@ -1,0 +1,35 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--vt-color-text, #1f1f1f);
+}
+
+.pagination button,
+.size {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--vt-color-border, #d9d9d9);
+  border-radius: 4px;
+  background: var(--vt-color-bg, #fff);
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  color: var(--vt-color-text-muted, #8c8c8c);
+  cursor: not-allowed;
+}
+
+.total,
+.page {
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

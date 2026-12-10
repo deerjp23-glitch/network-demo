@@ -1,0 +1,3 @@
+/* 全局（非 CSS Modules）样式入口。
+   CSS Modules 由各组件 JS 自己 import；这里只放需要全局生效的样式。
+   宿主通过 react-editable-tabs/style.css 引入：dev 命中本文件，build 命中 dist/style.css。 */

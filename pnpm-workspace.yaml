@@ -1,0 +1,39 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  react: ^19.0.0
+  react-dom: ^19.0.0
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
+  '@types/node': ^26.6.11
+  eslint-plugin-react-hooks: ^7.1.1
+  typescript: 6.0.3
+  vite: ^8.4.2
+  vitest: ^5.1.2
+  '@vitejs/plugin-react': ^6.3.1
+  eslint: ^10.16.0
+  '@eslint/js': ^10.0.1
+  typescript-eslint: ^8.75.0
+  globals: ^17.15.0
+  jsdom: ^31.0.1
+  '@testing-library/react': ^16.3.3
+  '@testing-library/jest-dom': ^8.0.0
+  '@testing-library/dom': ^10.4.2
+  zustand: ^5.1.0
+  nanoid: ^6.0.2
+  echarts: ^6.1.0
+  ag-grid-community: 37.0.0
+  ag-grid-react: 37.0.0
+  react-router-dom: ^7.18.7
+
+# 必须从 react-v-table/pnpm-workspace.yaml 合并过来（pnpm 11+ 默认 minimumReleaseAge: 1440）
+minimumReleaseAgeExclude:
+  - ag-charts-types@15.0.0
+  - ag-grid-community@37.0.0
+  - ag-grid-react@37.0.0
+  - ag-stack@37.0.0
+
+# 带 postinstall 的依赖在这里显式审批（pnpm 11+ strictDepBuilds 默认 true）
+allowBuilds: {}
