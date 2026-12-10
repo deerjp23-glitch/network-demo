@@ -1,0 +1,44 @@
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 依赖包按拓扑序先产出 dist（R14：build 命中 production 条件，走 dist 而不是 src）
+      - run: pnpm --filter '@network-demo/shell^...' run build
+      # 项目站点部署在 /network-demo/ 子路径下，资源与路由都要带这个前缀
+      - run: pnpm --filter @network-demo/shell run build --base=/network-demo/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/shell/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
