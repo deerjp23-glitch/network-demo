@@ -4,7 +4,7 @@
   "description": "React ECharts 组件：默认配置、主题、框选菜单、空态与加载态",
   "type": "module",
   "license": "MIT",
-  "sideEffects": ["**/*.css", "./src/index.ts", "./src/register.ts"],
+  "sideEffects": ["**/*.css", "./src/index.ts", "./src/register.ts", "./dist/index.js", "./dist/index.cjs"],
   "exports": {
     ".": {
       "types": "./src/index.ts",
